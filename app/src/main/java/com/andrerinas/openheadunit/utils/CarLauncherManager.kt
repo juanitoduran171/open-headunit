@@ -12,12 +12,16 @@ import android.provider.Settings
 
 object CarLauncherManager {
 
+    /** Alsvin build: the HOME alias is not in the manifest, so launcher mode is off everywhere. */
+    private const val LAUNCHER_SUPPORTED = false
+
     private const val ALIAS_CLASS_NAME = "com.andrerinas.openheadunit.CarLauncherAlias"
 
     /**
      * Checks if the CarLauncherAlias component is currently enabled in PackageManager.
      */
     fun isLauncherEnabled(context: Context): Boolean {
+        if (!LAUNCHER_SUPPORTED) return false
         return try {
             val pm = context.packageManager ?: return false
             val component = ComponentName(context, ALIAS_CLASS_NAME)
@@ -33,6 +37,7 @@ object CarLauncherManager {
      * Enables or disables the CarLauncherAlias component.
      */
     fun setLauncherEnabled(context: Context, enabled: Boolean) {
+        if (!LAUNCHER_SUPPORTED) return
         try {
             val pm = context.packageManager
             val component = ComponentName(context, ALIAS_CLASS_NAME)
@@ -68,6 +73,7 @@ object CarLauncherManager {
      * older units and for the ones where the role is not available.
      */
     fun isDefaultLauncher(context: Context): Boolean {
+        if (!LAUNCHER_SUPPORTED) return false
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             try {
                 val roleManager = context.getSystemService(RoleManager::class.java)
@@ -96,6 +102,7 @@ object CarLauncherManager {
      * Older units, and units without the role, get the system Home settings instead.
      */
     fun promptSetDefaultLauncher(context: Context, roleRequest: ActivityResultLauncher<Intent>) {
+        if (!LAUNCHER_SUPPORTED) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             try {
                 val roleManager = context.getSystemService(RoleManager::class.java)
