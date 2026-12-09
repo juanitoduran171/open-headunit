@@ -2800,7 +2800,7 @@ class SettingsFragment : Fragment() {
 
         val isCarLauncherEnabled = pendingEnableCarLauncher ?: settings.enableCarLauncher
 
-        items.add(SettingItem.ToggleSettingEntry(
+        if (false) items.add(SettingItem.ToggleSettingEntry( // Alsvin build: no launcher mode
             stableId = "enableCarLauncher",
             nameResId = R.string.pref_enable_car_launcher_title,
             descriptionResId = R.string.pref_enable_car_launcher_summary,
