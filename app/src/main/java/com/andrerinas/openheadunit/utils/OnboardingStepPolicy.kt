@@ -32,6 +32,7 @@ object OnboardingStepPolicy {
         STEP_CARPLAY -> !showsCarPlay
         STEP_DPI, STEP_VEHICLE -> !showsAndroidAuto
         STEP_GPS -> !showsExternalGps
+        STEP_LAUNCHER -> true // Alsvin build: no launcher mode
         else -> false
     }
 

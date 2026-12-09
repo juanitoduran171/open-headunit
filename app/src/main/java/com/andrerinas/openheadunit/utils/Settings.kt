@@ -152,8 +152,9 @@ class Settings(private val context: Context) {
 
     // Car Launcher / Home App mode
     var enableCarLauncher: Boolean
-        get() = prefs.getBoolean(KEY_ENABLE_CAR_LAUNCHER, false)
-        set(value) { prefs.edit().putBoolean(KEY_ENABLE_CAR_LAUNCHER, value).apply() }
+        // Alsvin build: launcher mode removed (the head unit refuses apps that can act as Home).
+        get() = false
+        set(@Suppress("UNUSED_PARAMETER") value) { }
 
     val isCarLauncherActive: Boolean
         get() = enableCarLauncher || CarLauncherManager.isDefaultLauncher(context)
